@@ -97,25 +97,26 @@ export default function AboutPage() {
       <style>{`
         .es-scroll-story { position:relative; width:100%; min-width:0; height:2400px; }
         .es-scroll-story *, .es-scroll-story *::before { box-sizing:border-box; }
-        .es-scroll-story .es-scroll-stage { position:sticky; top:0; isolation:isolate; overflow:hidden; border-radius:16px; padding:clamp(16px,3vw,32px); color:#fff; background:linear-gradient(135deg,#143b3b,#0c172b); }
+        .es-scroll-story .es-scroll-stage { position:sticky; top:0; isolation:isolate; overflow:hidden; display:flex; align-items:center; width:100%; min-height:clamp(520px, calc(100vh - 150px), 920px); border-radius:18px; padding:clamp(20px,4vw,64px); color:#fff; background:linear-gradient(135deg,#143b3b,#0c172b); }
         .es-scroll-story .es-scroll-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-3; pointer-events:none; }
-        .es-scroll-story .es-scroll-stage::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#020611cc,#02061166); z-index:-2; pointer-events:none; }
-        .es-scroll-story .es-scroll-body { position:relative; display:grid; gap:12px; max-width:760px; margin:0; }
-        .es-scroll-story h1 { margin:0; font-size:clamp(25px,3.4vw,44px); line-height:1.12; color:#fff; overflow-wrap:anywhere; }
-        .es-scroll-story h2 { margin:0; font-size:clamp(15px,1.7vw,20px); color:#d1fae5; line-height:1.4; }
-        .es-scroll-story p { margin:0; font-size:14px; line-height:1.6; }
-        .es-scroll-story ul { margin:0; padding:12px 12px 12px 30px; border:1px solid #ffffff30; border-radius:12px; background:#071325a6; font-size:14px; line-height:1.7; }
-        .es-scroll-story nav { display:flex; flex-wrap:wrap; gap:8px; }
-        .es-scroll-story button, .es-scroll-story a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 14px; border:1px solid #ffffff50; border-radius:9px; background:#102b39; color:#fff; font:inherit; font-size:14px; text-decoration:none; cursor:pointer; }
+        .es-scroll-story .es-scroll-stage::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#020611d9,#02061155 75%); z-index:-2; pointer-events:none; }
+        .es-scroll-story .es-scroll-body { position:relative; display:grid; gap:clamp(12px,1.8vh,22px); width:100%; max-width:1100px; margin:0; }
+        .es-scroll-story h1 { margin:0; font-size:clamp(30px,4.6vw,72px); line-height:1.08; letter-spacing:-0.02em; color:#fff; overflow-wrap:anywhere; text-shadow:0 3px 18px #000a; }
+        .es-scroll-story h2 { margin:0; font-size:clamp(17px,2vw,28px); color:#d1fae5; line-height:1.35; text-shadow:0 2px 12px #000a; }
+        .es-scroll-story p { margin:0; font-size:clamp(15px,1.35vw,20px); line-height:1.6; max-width:820px; text-shadow:0 2px 10px #000a; }
+        .es-scroll-story ul { margin:0; max-width:820px; padding:clamp(14px,1.6vw,24px) clamp(14px,1.6vw,24px) clamp(14px,1.6vw,24px) clamp(34px,3vw,46px); border:1px solid #ffffff30; border-radius:14px; background:#071325b3; font-size:clamp(15px,1.3vw,19px); line-height:1.8; }
+        .es-scroll-story nav { display:flex; flex-wrap:wrap; gap:10px; }
+        .es-scroll-story button, .es-scroll-story a { display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px; padding:10px 16px; border:1px solid #ffffff50; border-radius:10px; background:#102b39; color:#fff; font:inherit; font-size:clamp(15px,1.2vw,18px); text-decoration:none; cursor:pointer; }
         .es-scroll-story button[aria-current='step'] { background:#166534; border-color:#86efac; }
         .es-scroll-story button:focus-visible, .es-scroll-story a:focus-visible { outline:3px solid #86efac; outline-offset:3px; }
-        .es-scroll-story .es-scroll-status { font-size:12px; color:#d1d5db; }
+        .es-scroll-story .es-scroll-status { font-size:clamp(13px,1vw,15px); color:#d1d5db; }
+        @media (max-width:600px) { .es-scroll-story .es-scroll-stage { min-height:calc(100vh - 130px); border-radius:12px; } }
       `}</style>
       <section ref={stage} className="es-scroll-stage" aria-label="Scroll-controlled supermarket walkthrough">
         <video ref={video} className="es-scroll-video" src="/supermarket-walk.mp4" muted playsInline preload="auto" aria-hidden="true" style={{ opacity: ready ? 1 : 0 }} onLoadedData={() => { setReady(true); setError(false); sync.current(); }} onError={() => { setReady(false); setError(true); }} />
         <div className="es-scroll-body">
           <p>ZONE {index + 1} OF {scenes.length}</p>
-          <div aria-live="polite" aria-atomic="true" style={{ display:'grid', gap:12 }}>
+          <div aria-live="polite" aria-atomic="true" style={{ display:'grid', gap:'clamp(12px,1.8vh,22px)' }}>
             <h1>{scene[0]}</h1>
             <h2>{scene[1]}</h2>
             <p>{scene[2]}</p>
